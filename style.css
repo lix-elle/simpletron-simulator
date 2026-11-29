@@ -1,0 +1,149 @@
+/* ===========================================
+   style.css - SIMPLETRON Simulator
+   =========================================== */
+
+/* ---------- Page ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eef1f5;
+    margin: 20px;
+}
+
+h1 {
+    margin-bottom: 0;
+}
+
+.subtitle {
+    color: gray;
+    margin-top: 4px;
+}
+
+h2 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+/* ---------- Two columns: left and right ---------- */
+.container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.left {
+    width: 380px;
+}
+
+/* ---------- White boxes around each section ---------- */
+.box {
+    background-color: white;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.note {
+    color: gray;
+    font-size: 13px;
+}
+
+/* ---------- Program editor ---------- */
+#editor {
+    width: 100%;
+    height: 300px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    box-sizing: border-box;
+    tab-size: 4;            /* .sml files often use tabs between columns */
+    white-space: pre;       /* keep each line on one line (no wrapping) */
+    overflow: auto;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    padding: 8px 14px;
+    margin: 3px;
+    font-size: 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2f6fde;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1f54b0;
+}
+
+/* "Open .sml file" is a label made to look like a button */
+.fileButton {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    border-radius: 5px;
+    background-color: #555555;
+    color: white;
+    cursor: pointer;
+}
+
+.fileButton:hover {
+    background-color: #333333;
+}
+
+/* ---------- Output console (looks like a command prompt) ---------- */
+#console {
+    height: 200px;
+    overflow-y: auto;       /* scroll bar when there are many lines */
+    background-color: black;
+    color: white;
+    font-family: "Courier New", monospace;
+    padding: 10px;
+}
+
+.error {
+    color: #ff7070;         /* error messages are red */
+}
+
+/* ---------- Registers ---------- */
+.registers td {
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 4px 20px 4px 0;
+}
+
+/* ---------- Memory grid ---------- */
+#memory td,
+#memory th {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    padding: 5px 7px;
+    text-align: center;
+}
+
+#memory th {
+    color: gray;
+}
+
+/* Memory cell colors (the class is set by script.js) */
+.instruction { background-color: #cfe0ff; }   /* looks like an instruction */
+.data        { background-color: #fff3c4; }   /* data value */
+.unused      { color: #aaaaaa; }              /* not used by the program */
+
+.current  { outline: 3px solid blue; }        /* instruction at the Program Counter */
+.accessed { outline: 3px solid orange; }      /* memory read or written by the last instruction */
+
+/* Small color samples under the memory grid */
+.sample {
+    padding: 2px 6px;
+    margin-right: 6px;
+    color: black;
+}
+
+/* ---------- Explanation ---------- */
+#explanation {
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-line;   /* show each part of the explanation on its own line */
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SIMPLETRON Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>SIMPLETRON Simulator</h1>
+    <p class="subtitle">The Bare Machine - Simpletron Machine Language (SML)</p>
+
+    <div class="container">
+
+        <!-- ================= LEFT SIDE ================= -->
+        <div class="left">
+
+            <!-- PROGRAM EDITOR: type or paste the SML program here -->
+            <div class="box">
+                <h2>Program</h2>
+
+                <!-- Option 1: open an .sml file (its text is copied into the box below).
+                     Option 2: type or paste the program directly into the box. -->
+                <label for="fileInput" class="fileButton">Open .sml file</label>
+                <input type="file" id="fileInput" accept=".sml,.txt" onchange="openFile(this)" hidden>
+                <span class="note">or type the program below</span>
+
+                <textarea id="editor" spellcheck="false">00 1007 ; Read A
+01 1008 ; Read B
+02 2007 ; Load A
+03 3008 ; Add B
+04 2109 ; Store C
+05 1109 ; Write C
+06 4300 ; Halt
+07 0000 ; Variable A
+08 0000 ; Variable B
+09 0000 ; Result C</textarea>
+                <p class="note">Format: address instruction ; comment</p>
+            </div>
+
+            <!-- EXECUTION CONTROLS -->
+            <div class="box">
+                <button id="loadButton" onclick="loadProgram()">Load Program</button>
+                <button id="runButton" onclick="runProgram()">Run</button>
+                <button id="stepButton" onclick="stepProgram()">Step</button>
+                <button id="pauseButton" onclick="pauseProgram()">Pause</button>
+                <button id="resetButton" onclick="resetProgram()">Reset</button>
+                <p>Status: <b id="status">Not loaded</b></p>
+            </div>
+
+            <!-- OUTPUT CONSOLE: messages, outputs and errors -->
+            <div class="box">
+                <h2>Output</h2>
+                <div id="console"></div>
+            </div>
+        </div>
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <div class="right">
+
+            <!-- REGISTERS -->
+            <div class="box">
+                <h2>Registers</h2>
+                <table class="registers">
+                    <tr><td>accumulator</td>         <td id="accumulator">+0000</td></tr>
+                    <tr><td>programCounter</td>      <td id="programCounter">00</td></tr>
+                    <tr><td>instructionRegister</td> <td id="instructionRegister">+0000</td></tr>
+                    <tr><td>operationCode</td>       <td id="operationCode">00</td></tr>
+                    <tr><td>operand</td>             <td id="operand">00</td></tr>
+                </table>
+            </div>
+
+            <!-- MEMORY: the 100 cells are created by script.js -->
+            <div class="box">
+                <h2>Memory</h2>
+                <table id="memory"></table>
+                <p class="note">
+                    <span class="sample current">next instruction (PC)</span>
+                    <span class="sample accessed">memory used</span>
+                    <span class="sample instruction">instruction</span>
+                    <span class="sample data">data</span>
+                    <span class="sample unused">unused</span>
+                </p>
+                <p class="note">
+                    The colors are only a guess. The real Simpletron cannot tell
+                    instructions from data - both are just numbers in memory.
+                </p>
+            </div>
+
+            <!-- EXPLANATION of the current instruction -->
+            <div class="box">
+                <h2>Explanation</h2>
+                <div id="explanation">Load a program, then press Step to see what each instruction does.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
